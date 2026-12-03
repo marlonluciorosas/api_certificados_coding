@@ -3,9 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = process.env.NEXT_PUBLIC_EVENTOS_API_HOST
-  ? `https://${process.env.NEXT_PUBLIC_EVENTOS_API_HOST}/api/v1`
-  : process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+const API_URL = API_BASE_URL.endsWith("/api/v1") ? API_BASE_URL : `${API_BASE_URL}/api/v1`;
 
 type Usuario = { id: number; name: string; role: string };
 type Curso = { id: number; name: string; code: string };

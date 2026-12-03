@@ -13,9 +13,8 @@ import {
   AlertDialogTitle,
 } from "../../components/ui/alert-dialog";
 
-const API_URL = process.env.NEXT_PUBLIC_EVENTOS_API_HOST
-  ? `https://${process.env.NEXT_PUBLIC_EVENTOS_API_HOST}/api/v1`
-  : process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+const API_URL = API_BASE_URL.endsWith("/api/v1") ? API_BASE_URL : `${API_BASE_URL}/api/v1`;
 type Curso = { id: number; name: string; code: string; coordinator_name?: string | null; events_count: number };
 type Evento = { id: number; title: string; description: string; start_at: string; location: string; capacity: number; available_spots: number; course_id?: number | null; course_name?: string | null; finished: boolean };
 type Usuario = { id: number; name: string; email?: string; role?: string };

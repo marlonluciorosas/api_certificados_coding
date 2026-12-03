@@ -1,6 +1,6 @@
 # Deploy no Render
 
-O arquivo [`render.yaml`](render.yaml) configura dois serviços gratuitos a partir deste repositório:
+O arquivo [`render.yaml`](render.yaml) configura dois serviços gratuitos a partir deste repositório. A interface recebe a URL pública da API durante o build, e a API libera CORS para a URL pública da interface.
 
 - `eventos-api`: FastAPI em `backend/`, com SQLite no armazenamento temporário do serviço;
 - `eventos-frontend`: Next.js em `frontend/`, configurado para chamar a API.
