@@ -2,7 +2,7 @@
 
 **Projeto:** Sistema de Eventos Acadêmicos
 
-**Aluno:** Victor Ricardo Batista de Araújo
+**Aluno:** Victor Ricardo, Júlio César Ferreira, Marlon Lúcio, Lucas Gabriel, Rhyan Albuquerque, Rayanne França
 **Curso:** Análise e Desenvolvimento de Sistemas (ADS)
 **Versão:** 2.4.0 (Swagger com autenticação e exemplos de requisição)
 
