@@ -151,7 +151,7 @@ export default function AdminPage() {
     <main className="events-page min-h-screen px-4 py-6 sm:px-8 lg:px-12">
       <div className="events-content mx-auto max-w-7xl">  
         <header className="events-header mb-8 flex flex-col gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end sm:justify-between">
-          <div><p className="login-eyebrow mb-3">CERTIFICA+</p><h1>Administração</h1><p>Gerencie usuários, perfis e vínculos com cursos.</p></div>
+          <div><p className="login-eyebrow mb-3">UniFacil</p><h1>Administração</h1><p>Gerencie usuários, perfis e vínculos com cursos.</p></div>
           <div className="flex gap-2"><button className="filter-button" type="button" onClick={() => router.push("/eventos")}>Ver catálogo</button><button className="sidebar-logout" type="button" onClick={sair}>Sair</button></div>
         </header>
 

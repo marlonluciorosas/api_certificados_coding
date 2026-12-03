@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cursos e eventos | Certifica+",
+  title: "Cursos e eventos | UniFacil",
   description: "Encontre cursos e eventos acadêmicos disponíveis.",
 };
 

@@ -222,7 +222,7 @@ export default function EventosPage() {
 
         <div className="events-content">
           <header className="events-header mb-8 flex flex-col gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="login-eyebrow mb-3">CERTIFICA+</p><h1>Cursos e eventos</h1><p>Explore as oportunidades disponíveis para a sua formação.</p></div>
+            <div><p className="login-eyebrow mb-3">UniFacil</p><h1>Cursos e eventos</h1><p>Explore as oportunidades disponíveis para a sua formação.</p></div>
           </header>
           <div className="catalog-filter" aria-label="Filtrar catálogo"><div><p className="filter-label"></p><h2>O que você procura?</h2></div><div className="filter-options" role="group" aria-label="Filtros de disponibilidade">{filterOptions.map((option) => <button className={`filter-button ${filtro === option.value ? "active" : ""}`} key={option.value} type="button" onClick={() => setFiltro(option.value)}>{option.label}</button>)}</div></div>
           {eventoPendente && <AlertDialog open={Boolean(eventoPendente)} onOpenChange={(open) => { if (!open) setEventoPendente(null); }}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Confirmar inscrição</AlertDialogTitle><AlertDialogDescription>Deseja se inscrever em <strong>{eventoPendente.title}</strong>?<br />Atenção: se você cancelar esta inscrição, não poderá se inscrever novamente neste evento.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel onClick={() => setEventoPendente(null)}>Cancelar</AlertDialogCancel><AlertDialogAction onClick={confirmarInscricao}>Confirmar inscrição</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>}

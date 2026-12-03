@@ -134,13 +134,13 @@ export default function Home() {
     <main className="login-page">
       <section className="login-brand" aria-label="Apresentação do sistema">
         <div>
-          <p className="brand-logo">Certifica+</p>
+          <p className="brand-logo">UniFacil</p>
           <h1>Organize seus certificados de forma simples.</h1>
           <p className="brand-description">
             Acesse sua conta para acompanhar eventos e certificados acadêmicos.
           </p>
         </div>
-        <p className="brand-footer">© 2026 Certifica+</p>
+        <p className="brand-footer">© 2026 UniFacil</p>
       </section>
 
       <section className="login-content">
