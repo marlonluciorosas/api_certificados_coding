@@ -9,11 +9,6 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      - key: EVENTOS_PUBLIC_URL
-        fromService:
-          type: web
-          name: eventos-api
-          envVarKey: RENDER_EXTERNAL_URL
       - key: EVENTOS_SECRET_KEY
         generateValue: true
       - key: EVENTOS_TOKEN_MINUTES
@@ -24,7 +19,7 @@ services:
         fromService:
           type: web
           name: eventos-frontend
-          envVarKey: EVENTOS_PUBLIC_URL
+          envVarKey: RENDER_EXTERNAL_URL
 
   - type: web
     name: eventos-frontend
@@ -37,13 +32,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22
-      - key: EVENTOS_PUBLIC_URL
-        fromService:
-          type: web
-          name: eventos-frontend
-          envVarKey: RENDER_EXTERNAL_URL
       - key: NEXT_PUBLIC_API_URL
         fromService:
           type: web
           name: eventos-api
-          envVarKey: EVENTOS_PUBLIC_URL
+          envVarKey: RENDER_EXTERNAL_URL
