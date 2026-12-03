@@ -1,8 +1,28 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-.env
-*.db
-*.sqlite3
 .pytest_cache/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Editors and operating systems
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

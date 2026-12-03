@@ -1,0 +1,126 @@
+### Requisições para demonstrar acessos PERMITIDOS e NEGADOS
+### Use a extensão "REST Client" do VS Code (ou copie para o Insomnia/Postman).
+### Antes: suba a API com `python executar.py`.
+###
+### Passo a passo: rode os 3 logins primeiro (clique em "Send Request" em cada
+### um). Os tokens ficam guardados nas variáveis @admin, @prof e @aluno.
+
+@base = http://127.0.0.1:8000/api/v1
+
+# ============================================================ LOGINS
+
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email": "victor.araujo@faculdade.edu", "password": "admin123"}
+
+###
+# @name loginProf
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email": "carla.mendes@faculdade.edu", "password": "prof123"}
+
+###
+# @name loginAluno
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email": "ana.ribeiro@aluno.faculdade.edu", "password": "aluno123"}
+
+###
+@admin = {{loginAdmin.response.body.access_token}}
+@prof = {{loginProf.response.body.access_token}}
+@aluno = {{loginAluno.response.body.access_token}}
+@alunoId = {{loginAluno.response.body.user.id}}
+
+# ============================================================ 401
+
+### 401 - sem token
+GET {{base}}/auth/me
+
+### 401 - token inválido
+GET {{base}}/auth/me
+Authorization: Bearer token.qualquer.invalido
+
+### 401 - tentar criar professor sem estar logado
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{"name": "Prof Sem Login", "email": "semlogin@faculdade.edu", "password": "senha123", "role": "professor"}
+
+# ============================================================ 403
+
+### 403 - aluno tentando ver o relatório geral
+GET {{base}}/relatorios/resumo
+Authorization: Bearer {{aluno}}
+
+### 403 - professor tentando ver o relatório geral
+GET {{base}}/relatorios/resumo
+Authorization: Bearer {{prof}}
+
+### 403 - aluno tentando cadastrar curso
+POST {{base}}/cursos
+Authorization: Bearer {{aluno}}
+Content-Type: application/json
+
+{"name": "Curso Indevido", "code": "XX"}
+
+### 403 - aluno tentando se promover a admin
+PATCH {{base}}/usuarios/{{alunoId}}
+Authorization: Bearer {{aluno}}
+Content-Type: application/json
+
+{"role": "admin"}
+
+### 403 - aluno tentando ver o cadastro do usuário 1 (admin)
+GET {{base}}/usuarios/1
+Authorization: Bearer {{aluno}}
+
+### 403 - aluno tentando ver inscrições do usuário 8
+GET {{base}}/inscricoes?user_id=8
+Authorization: Bearer {{aluno}}
+
+### 403 - professor tentando desativar um usuário
+DELETE {{base}}/usuarios/8
+Authorization: Bearer {{prof}}
+
+# ============================================================ PERMITIDOS
+
+### 200 - quem sou eu
+GET {{base}}/auth/me
+Authorization: Bearer {{aluno}}
+
+### 200 - minhas permissões (troque o token para comparar os perfis)
+GET {{base}}/auth/permissoes
+Authorization: Bearer {{aluno}}
+
+### 200 - matriz completa (pública)
+GET {{base}}/auth/matriz
+
+### 200 - aluno vê só as próprias inscrições
+GET {{base}}/inscricoes
+Authorization: Bearer {{aluno}}
+
+### 201 - professora cadastra curso
+POST {{base}}/cursos
+Authorization: Bearer {{prof}}
+Content-Type: application/json
+
+{"name": "Inteligência Artificial", "code": "IA"}
+
+### 200 - admin vê o relatório geral
+GET {{base}}/relatorios/resumo
+Authorization: Bearer {{admin}}
+
+### 201 - admin cadastra professor
+POST {{base}}/usuarios
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{"name": "Prof Novo", "email": "prof.novo@faculdade.edu", "password": "senha123", "role": "professor"}
+
+### 204 - logout (depois disso o token do aluno volta 401)
+POST {{base}}/auth/logout
+Authorization: Bearer {{aluno}}

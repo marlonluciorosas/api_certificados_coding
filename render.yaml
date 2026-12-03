@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: eventos-api
+    runtime: python
+    plan: free
+    region: ohio
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: EVENTOS_SECRET_KEY
+        generateValue: true
+      - key: EVENTOS_TOKEN_MINUTES
+        value: "120"
+      - key: EVENTOS_SEED_ON_STARTUP
+        value: "true"
+      - key: EVENTOS_CORS_ORIGIN
+        fromService:
+          type: web
+          name: eventos-frontend
+          property: host
+
+  - type: web
+    name: eventos-frontend
+    runtime: node
+    plan: free
+    region: ohio
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NEXT_PUBLIC_EVENTOS_API_HOST
+        fromService:
+          type: web
+          name: eventos-api
+          property: host
