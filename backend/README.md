@@ -1,6 +1,6 @@
 # Sistema de Eventos Acadêmicos
 
-**Aluno:** Victor Ricardo Batista de Araújo
+**Aluno:** Victor Ricardo, Julio César, Rayanne França, Marlon Lúcio e Lucas França
 **Curso:** Análise e Desenvolvimento de Sistemas (ADS)
 **Versão:** 2.8.0 (2ª entrega: matriz de permissões aplicada nas rotas + testes com Pytest)
 
